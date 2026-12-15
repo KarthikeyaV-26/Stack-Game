@@ -40,3 +40,23 @@ world.gravity.set(0, -10, 0);
 world.broadphase = new
     CANNON.NaiveBroadphase();
 world.solver.iterations = 40;
+
+const aspect = window.innerWidth /
+    window.innerHeight;
+const width = 10;
+const height = width / aspect;
+
+camera = new THREE.OrthographicCamera(
+    width / -2,
+    width / 2,
+    height / 2,
+    height / -2,
+    0,
+    100
+);
+
+camera.position.set(4, 4, 4);
+camera.lookAt(0, 0, 0);
+
+scene = new THREE.Scene();
+
