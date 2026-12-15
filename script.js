@@ -72,3 +72,5 @@ const dirLight = new
     THREE.DirectionalLight(0xffffff, 0.6);
 dirLight.position.set(10, 20, 0);
 scene.add(dirLight);
+
+renderer = new THREE.WebGLRenderer({ antialias: true });
