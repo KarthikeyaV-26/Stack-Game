@@ -61,7 +61,6 @@ camera.lookAt(0, 0, 0);
 scene = new THREE.Scene();
 
 addLayer(0, 0, originalBoxSize, originalBoxSize);
-
 addLayer(-10, 0, originalBoxSize, originalBoxSize, "x");
 
 const ambientLight = new
@@ -74,3 +73,17 @@ dirLight.position.set(10, 20, 0);
 scene.add(dirLight);
 
 renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setAnimationLoop(animation);
+
+document.body.appendChild(renderer.domElement);
+
+function startGame() {
+    autopilot = false;
+    gameEnded = false;
+    lastTime = 0;
+    stack = [];
+    overhangs = [];
+
+
+}
