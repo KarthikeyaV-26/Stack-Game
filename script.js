@@ -98,3 +98,18 @@ function startGame() {
     }
 }
 
+if (scene) {
+    while (scene.children.find((c) => c.type == "Mesh")) {
+        const mesh = scene.children.find((c) => c.type == "Mesh");
+        scene.remove(mesh);
+    }
+
+    addLayer(0, 0, originalBoxSize, originalBoxSize);
+
+    addLayer(-10, 0, originalBoxSize, originalBoxSize, "x");
+
+    if (camera) {
+        camera.position.set(4, 4, 4);
+        camera.lookAt(0, 0, 0);
+    }
+}   
