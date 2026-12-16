@@ -85,5 +85,16 @@ function startGame() {
     stack = [];
     overhangs = [];
 
+    if (instructionsElement)
+        instructionsElement.style.display = "none";
+    if (resultsElement)
+        resultsElement.style.display = "none";
+    if (scoreElement) scoreElement.innerText = 0;
 
+    if (world) {
+        while (world.bodies.length > 0) {
+            world.remove(world.bodies[0]);
+        }
+    }
 }
+
