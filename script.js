@@ -112,4 +112,24 @@ if (scene) {
         camera.position.set(4, 4, 4);
         camera.lookAt(0, 0, 0);
     }
-}   
+}
+
+function addLayer(x, z, width, depth, direction) {
+    const y = boxHeight * stack.length;
+    const layer = generateBox(x, y, z, width, depth, false);
+    layer.direction = direction;
+    stack.push(layer);
+}
+
+function addOverhang(x, z, width, depth) {
+    const y = boxHeight * (stack.length - 1);
+    const overhang = generateBox(x, y, z, width, depth, true);
+    overhangs.push(overhang);
+}
+
+function generateBox(x, y, z, width, depth, falls) {
+
+    const geometry = new THREE.BoxGeometry(width, boxHeight, depth);
+    const color = new THREE.Color(`hsl(${30 + stack.length * 4}, 100%, 50%)`);
+
+}
