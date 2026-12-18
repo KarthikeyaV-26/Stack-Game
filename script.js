@@ -153,3 +153,13 @@ function generateBox(x, y, z, width, depth, falls) {
     };
 }
 
+function cutBox(topLayer, overlap, size, delta) {
+    const direction = topLayer.direction;
+    const newWidth = direction == "x" ? overlap : topLayer.width;
+    const newDepth = direction == "z" ? overlap : topLayer.depth;
+
+    topLayer.width = newWidth;
+    topLayer.depth = newDepth;
+
+
+}
