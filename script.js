@@ -165,4 +165,9 @@ function cutBox(topLayer, overlap, size, delta) {
     topLayer.threejs.position[direction] -= delta / 2;
 
     topLayer.cannonjs.position[direction] -= delta / 2;
+
+    const shape = new CANNON.Box(new CANNON.Vec3(newWidth / 2, boxHeight / 2, newDepth / 2));
+    topLayer.cannonjs.shapes = [];
+    topLayer.cannonjs.addShape(shape);
 }
+
