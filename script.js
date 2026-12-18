@@ -161,5 +161,8 @@ function cutBox(topLayer, overlap, size, delta) {
     topLayer.width = newWidth;
     topLayer.depth = newDepth;
 
+    topLayer.threejs.scale[direction] = overlap / size;
+    topLayer.threejs.position[direction] -= delta / 2;
 
+    topLayer.cannonjs.position[direction] -= delta / 2;
 }
