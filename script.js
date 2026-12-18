@@ -171,3 +171,17 @@ function cutBox(topLayer, overlap, size, delta) {
     topLayer.cannonjs.addShape(shape);
 }
 
+window.addEventListener("mousedown", eventHandler);
+window.addEventListener("touchstart", eventHandler);
+window.addEventListener("keydown", function (event) {
+    if (event.key == " ") {
+        event.preventDefault();
+        eventHandler();
+        return;
+    }
+    if (event.key == "R" || event.key == "r") {
+        event.preventDefault();
+        startGame();
+        return;
+    }
+});
