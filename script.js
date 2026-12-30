@@ -185,3 +185,134 @@ window.addEventListener("keydown", function (event) {
         return;
     }
 });
+
+function eventHandler() {
+    if (autopilot) startGame();
+    else splitBlockAndAddNextOneIfOverlaps();
+}
+
+function splitBlockAndAddNextOneIfOverlaps() {
+    if (gameEnded) return;
+
+    const topLayer = stack[stack.length - 1];
+    const previousLayer = stack[stack.length - 2];
+
+    const direction = topLayer.direction;
+
+    const size = direction == "x" ? topLayer.width : topLayer.depth;
+    const delta =
+        topLayer.threejs.position[direction] -
+        previousLayer.threejs.position[direction];
+    const overhangSize = Math.abs(delta);
+    const overlap = size - overhangSize;
+
+    if (overlap > 0) {
+        cutBox(topLayer, overlap, size, delta);
+
+        // Overhang
+        const overhangShift = (overlap / 2 + overhangSize / 2) * Math.sign(delta);
+        const overhangX =
+            direction == "x"
+                ? topLayer.threejs.position.x + overhangShift
+                : topLayer.threejs.position.x;
+        const overhangZ =
+            direction == "z"
+                ? topLayer.threejs.position.z + overhangShift
+                : topLayer.threejs.position.z;
+        const overhangWidth = direction == "x" ? overhangSize : topLayer.width;
+        const overhangDepth = direction == "z" ? overhangSize : topLayer.depth;
+
+        addOverhang(overhangX, overhangZ, overhangWidth, overhangDepth);
+
+        // Next layer
+        const nextX = direction == "x" ? topLayer.threejs.position.x : -10;
+        const nextZ = direction == "z" ? topLayer.threejs.position.z : -10;
+        const newWidth = topLayer.width;
+        const newDepth = topLayer.depth;
+        const nextDirection = direction == "x" ? "z" : "x";
+
+        if (scoreElement) scoreElement.innerText = stack.length - 1;
+        addLayer(nextX, nextZ, newWidth, newDepth, nextDirection);
+    } else {
+        missedTheSpot();
+    }
+}
+
+function missedTheSpot() {
+    const topLayer = stack[stack.length - 1];
+
+    addOverhang(
+        topLayer.threejs.position.x,
+        topLayer.threejs.position.z,
+        topLayer.width,
+        topLayer.depth
+    );
+    world.remove(topLayer.cannonjs);
+    scene.remove(topLayer.threejs);
+
+    gameEnded = true;
+    if (resultsElement && !autopilot) resultsElement.style.display = "flex";
+}
+
+function animation(time) {
+    if (lastTime) {
+        const timePassed = time - lastTime;
+        const speed = 0.008;
+
+        const topLayer = stack[stack.length - 1];
+        const previousLayer = stack[stack.length - 2];
+
+        const boxShouldMove =
+            !gameEnded &&
+            (!autopilot ||
+                (autopilot &&
+                    topLayer.threejs.position[topLayer.direction] <
+                    previousLayer.threejs.position[topLayer.direction] +
+                    robotPrecision));
+
+        if (boxShouldMove) {
+            topLayer.threejs.position[topLayer.direction] += speed * timePassed;
+            topLayer.cannonjs.position[topLayer.direction] += speed * timePassed;
+
+            if (topLayer.threejs.position[topLayer.direction] > 10) {
+                missedTheSpot();
+            }
+        } else {
+            if (autopilot) {
+                splitBlockAndAddNextOneIfOverlaps();
+                setRobotPrecision();
+            }
+        }
+
+
+        if (camera.position.y < boxHeight * (stack.length - 2) + 4) {
+            camera.position.y += speed * timePassed;
+        }
+
+        updatePhysics(timePassed);
+        renderer.render(scene, camera);
+    }
+    lastTime = time;
+}
+
+function updatePhysics(timePassed) {
+    world.step(timePassed / 1000);
+
+    overhangs.forEach((element) => {
+        element.threejs.position.copy(element.cannonjs.position);
+        element.threejs.quaternion.copy(element.cannonjs.quaternion);
+    });
+}
+
+window.addEventListener("resize", () => {
+    console.log("resize", window.innerWidth, window.innerHeight);
+    const aspect = window.innerWidth / window.innerHeight;
+    const width = 10;
+    const height = width / aspect;
+
+    camera.top = height / 2;
+    camera.bottom = height / -2;
+
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.render(scene, camera);
+});
