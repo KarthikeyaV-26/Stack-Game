@@ -304,6 +304,9 @@ function updatePhysics(timePassed) {
 
 window.addEventListener("resize", () => {
     console.log("resize", window.innerWidth, window.innerHeight);
+    camera.left = width / -2;
+    camera.right = width / 2;
+    camera.updateProjectionMatrix();
     const aspect = window.innerWidth / window.innerHeight;
     const width = 10;
     const height = width / aspect;
