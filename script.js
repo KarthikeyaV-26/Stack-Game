@@ -85,10 +85,8 @@ function startGame() {
     stack = [];
     overhangs = [];
 
-    if (instructionsElement)
-        instructionsElement.style.display = "none";
-    if (resultsElement)
-        resultsElement.style.display = "none";
+    if (instructionsElement) instructionsElement.style.display = "none";
+    if (resultsElement) resultsElement.style.display = "none";
     if (scoreElement) scoreElement.innerText = 0;
 
     if (world) {
@@ -96,21 +94,21 @@ function startGame() {
             world.remove(world.bodies[0]);
         }
     }
-}
 
-if (scene) {
-    while (scene.children.find((c) => c.type == "Mesh")) {
-        const mesh = scene.children.find((c) => c.type == "Mesh");
-        scene.remove(mesh);
-    }
+    if (scene) {
+        while (scene.children.find((c) => c.type == "Mesh")) {
+            const mesh = scene.children.find((c) => c.type == "Mesh");
+            scene.remove(mesh);
+        }
 
-    addLayer(0, 0, originalBoxSize, originalBoxSize);
+        addLayer(0, 0, originalBoxSize, originalBoxSize);
 
-    addLayer(-10, 0, originalBoxSize, originalBoxSize, "x");
+        addLayer(-10, 0, originalBoxSize, originalBoxSize, "x");
 
-    if (camera) {
-        camera.position.set(4, 4, 4);
-        camera.lookAt(0, 0, 0);
+        if (camera) {
+            camera.position.set(4, 4, 4);
+            camera.lookAt(0, 0, 0);
+        }
     }
 }
 
@@ -141,7 +139,7 @@ function generateBox(x, y, z, width, depth, falls) {
     let mass = falls ? 5 : 0;
     mass *= width / originalBoxSize;
     mass *= depth / originalBoxSize;
-    const body = new CANNNON.Body({ mass, shape });
+    const body = new CANNON.Body({ mass, shape });
     body.position.set(x, y, z);
     world.addBody(body);
 
