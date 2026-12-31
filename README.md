@@ -44,4 +44,11 @@ https://karthikeyav-26.github.io/Stack-Game/
 - I had some problems with debugging (the blocks woudn't move, game woudnt show up, etc)
 - I didn't know how to make a 3d box at first so I was going to do 2d (decided to do 3D because I wanted to be cool)
 
-## ***What I Learned***
+## **What I Learned**
+- I learned how to use threejs and cannonjs
+- I learned how I can use threejs to create 3d models
+- I learned how to use all of them together to make a game
+
+## ***AI DISCLOSUE***
+- Used ai to help me debug
+- Used ai to help me with threejs (rendering)
