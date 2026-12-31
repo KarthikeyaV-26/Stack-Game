@@ -49,6 +49,9 @@ https://karthikeyav-26.github.io/Stack-Game/
 - I learned how I can use threejs to create 3d models
 - I learned how to use all of them together to make a game
 
+## **Inspiration**
+https://www.coolmathgames.com/0-stack-game 
+
 ## ***AI DISCLOSUE***
 - Used ai to help me debug
 - Used ai to help me with threejs (rendering)
