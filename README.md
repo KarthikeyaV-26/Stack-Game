@@ -1,3 +1,32 @@
-# 3D Stacking Game #
+# ***3D Stacking Game*** #
 
 ## **Introduction**
+I made a simple stack game you see everywhere when you scroll. Whenever I scroll on Instagram or Youtube I always see fun games, but whenever I download it, its either filled with ads or its a completely different game. This is why I made a simple stack game with simple instructions and controls. It is a fun challenging game where you can play wherever and whenever you want. You can play the game by click your spacebar or just a left click on your mouse. If you would like to restart the game just click "r" on your keyboard. I made animations when the block falls off and when its sliding around! If you have ideas on how I can make the game more interesting or fun let me know!!
+
+## **How I Made It**
+- I coded the game on vscode
+- Structured with HTML
+- Little bit of CSS for the score and other styling
+- And Java script for the main game (Cannonjs & Threejs)
+
+## **Features**
+- When you click "r" it restarts the game
+- When you click space bar it places the block down
+- When you left click it places the block down
+- Block falling physics
+- Block moving side to side physics
+- 3D blocks
+- Color changing blocks
+- Scoreboard
+
+## **Built With**
+- HTML
+- CSS
+- JAVA SCRIPT (Cannonjs, Threejs)
+
+## **Preview**
+<img width="499" height="429" alt="Screenshot 2026-12-31 105914" src="https://github.com/user-attachments/assets/fe462a06-2735-41cd-85cf-55e9e4ea4737" />
+
+## **Demo!**
+
+
