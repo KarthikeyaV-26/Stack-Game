@@ -30,5 +30,12 @@ I made a simple stack game you see everywhere when you scroll. Whenever I scroll
 ## **Demo!**
 https://youtu.be/7-rPJYGmdYU 
 
+## **Play the Game and Get the Highest Score!**
+https://karthikeyav-26.github.io/Stack-Game/ 
 
+## **Github Clone**
+1. Clone the repo: bash git clone https://github.com/KarthikeyaV-26/Stack-Game 
+2. Open it in VS code
+2. Open the html file to run it
+3. To run online push the file to github and enable github pages
 
